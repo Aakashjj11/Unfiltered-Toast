@@ -68,9 +68,8 @@ unfiltered-toast/
 ├── js/
 │   ├── data.js         # ✏️ EDIT ME: shops, videos, crew, contact email
 │   └── app.js          # Rendering, filters, ratings, forms
-├── assets/
-│   ├── logo.png        # Channel logo (800×800)
-│   └── banner.jpg      # Channel banner (2560×1440)
+├── logo.png            # Channel logo (800×800)
+├── banner.jpg          # Channel banner (2560×1440)
 ├── README.md
 ├── LICENSE
 └── .gitignore
