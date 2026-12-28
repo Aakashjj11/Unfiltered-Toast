@@ -60,10 +60,21 @@
           <div class="stats" id="statsStrip"></div>
         </section>
 
-        <section class="block reveal">
-          <p class="mono-label">● FEATURED SPOTS</p>
-          <h2>Spots worth your evening</h2>
-          <div class="shop-grid" id="featuredShops"></div>
+        <section class="block reveal" id="featuredSection">
+          <div class="featured-head">
+            <div>
+              <h2>Featured spots</h2>
+              <p class="featured-sub">From the videos — swipe to browse Madurai's stalls.</p>
+            </div>
+            <span class="featured-counter" id="featuredCounter" aria-live="polite">01 / 06</span>
+          </div>
+          <div class="featured-slider" id="featuredSlider" tabindex="0"
+               aria-label="Featured spots slider — use left and right arrow keys, or swipe">
+            <div class="featured-track" id="featuredTrack"></div>
+            <button type="button" class="featured-arrow prev" id="featuredPrev" aria-label="Previous spot">‹</button>
+            <button type="button" class="featured-arrow next" id="featuredNext" aria-label="Next spot">›</button>
+            <div class="featured-progress" id="featuredProgress"></div>
+          </div>
         </section>
 
         <section class="block reveal" id="foodMapSection">

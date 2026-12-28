@@ -128,7 +128,7 @@ const SHOPS = [
     price: "",
     mustTry: "Kothu Parotta",
     description:
-      "Serving since 1998 — famous for kothu parotta made right in front of you, Madurai style.",
+      "Madurai mess since 1998, featured for kothu parotta on the hot tawa and banana leaf meals.",
     videoId: "OyBjG6c-JL0",
   },
   {

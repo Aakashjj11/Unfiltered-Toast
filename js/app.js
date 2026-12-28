@@ -195,6 +195,117 @@ function videoCard(v) {
   </article>`;
 }
 
+/* ---------- featured spots slider (home) ---------- */
+let featuredIndex = 0;
+let featuredTimer = null;
+let featuredPaused = false;
+
+function featuredSlide(shop) {
+  const mealLabel = { breakfast: "Breakfast", lunch: "Lunch", dinner: "Dinner" }[shop.meal];
+  const timing = (shop.timing || "")
+    .replace("Monday–Sunday", "Mon – Sun")
+    .replace("Monday–Saturday", "Mon – Sat");
+  const badge = openBadge(shop).replace("🟢 ", "● ").replace("🕐 ", "● ");
+  return `<article class="featured-slide" data-featured-slide="${shop.id}"
+      aria-label="${esc(shop.name)} — tap to view spot">
+    <img src="${thumbHD(shop.videoId)}"
+         onerror="this.onerror=null;this.src='${thumbFallback(shop.videoId)}'"
+         alt="${esc(shop.name)} — original video thumbnail" loading="lazy" draggable="false" />
+    <div class="featured-shade"></div>
+    ${shop.ownerRating ? `<div class="featured-rating">
+        <strong>${shop.ownerRating}<small>/10</small></strong><span>MY RATING</span></div>` : ""}
+    <div class="featured-content">
+      <div class="tags featured-tags">
+        <span class="tag meal">${mealLabel}</span>
+        <span class="tag type ${shop.type}">${shop.type === "veg" ? "Veg spot" : "Non-veg spot"}</span>
+        ${badge}
+      </div>
+      <h3>${esc(shop.name)}</h3>
+      ${shop.mustTry ? `<p class="featured-must"><span>Must try:</span> ${esc(shop.mustTry)}</p>` : ""}
+      ${shop.description ? `<p class="featured-desc">${esc(shop.description)}</p>` : ""}
+      ${shop.location ? `<p class="featured-meta">📍 ${esc(shop.location)}</p>`
+                       : `<p class="featured-meta">📍 Location pin coming soon</p>`}
+      ${timing ? `<p class="featured-meta">🕐 ${esc(timing)}</p>` : ""}
+      ${shop.price ? `<p class="featured-meta">💸 ${esc(shop.price)}</p>` : ""}
+      <div class="card-actions featured-actions">
+        <button type="button" class="btn btn-primary" data-shop="${shop.id}">View spot</button>
+        ${shop.location ? `<a class="btn btn-outline" href="${mapsUrl(shop.name + ", " + shop.location)}" target="_blank" rel="noopener">📍 Directions</a>` : ""}
+        ${shareHTML(shop.name, `https://www.youtube.com/watch?v=${shop.videoId}`)}
+      </div>
+    </div>
+  </article>`;
+}
+
+function showFeatured(index) {
+  const total = SHOPS.length;
+  featuredIndex = ((index % total) + total) % total;
+  const track = $("#featuredTrack");
+  if (track) track.style.transform = `translateX(-${featuredIndex * 100}%)`;
+  const counter = $("#featuredCounter");
+  if (counter)
+    counter.textContent =
+      `${String(featuredIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  $$("#featuredProgress button").forEach((b, i) =>
+    b.classList.toggle("is-active", i === featuredIndex));
+}
+function startFeaturedAuto() {
+  stopFeaturedAuto();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  featuredTimer = setInterval(() => {
+    if (!featuredPaused && state.page === "home" && !document.hidden &&
+        !$("#shopDialog").open)
+      showFeatured(featuredIndex + 1);
+  }, 5000);
+}
+function stopFeaturedAuto() {
+  if (featuredTimer) clearInterval(featuredTimer);
+  featuredTimer = null;
+}
+function renderFeatured() {
+  renderInto("#featuredTrack", SHOPS.map(featuredSlide).join(""));
+  renderInto("#featuredProgress", SHOPS.map((s, i) =>
+    `<button type="button" data-featured-go="${i}" aria-label="Go to ${esc(s.name)}"></button>`).join(""));
+  showFeatured(featuredIndex);
+}
+function initFeatured() {
+  renderFeatured();
+  const slider = $("#featuredSlider");
+  if (!slider) return;
+  $("#featuredPrev").addEventListener("click", () => { showFeatured(featuredIndex - 1); startFeaturedAuto(); });
+  $("#featuredNext").addEventListener("click", () => { showFeatured(featuredIndex + 1); startFeaturedAuto(); });
+  slider.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { showFeatured(featuredIndex - 1); startFeaturedAuto(); }
+    if (e.key === "ArrowRight") { showFeatured(featuredIndex + 1); startFeaturedAuto(); }
+  });
+  ["pointerenter", "focusin", "touchstart"].forEach((ev) =>
+    slider.addEventListener(ev, () => { featuredPaused = true; }, { passive: true }));
+  ["pointerleave", "focusout", "touchend"].forEach((ev) =>
+    slider.addEventListener(ev, () => { featuredPaused = false; }, { passive: true }));
+
+  /* swipe / drag */
+  let startX = null, dragged = false;
+  slider.addEventListener("pointerdown", (e) => { startX = e.clientX; dragged = false; });
+  slider.addEventListener("pointermove", (e) => {
+    if (startX !== null && Math.abs(e.clientX - startX) > 12) dragged = true;
+  });
+  slider.addEventListener("pointerup", (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 48) {
+      showFeatured(featuredIndex + (dx < 0 ? 1 : -1));
+      startFeaturedAuto();
+    }
+  });
+  slider.addEventListener("click", (e) => {
+    if (dragged) { dragged = false; return; } // a swipe is not a tap
+    if (e.target.closest("button, a, .share-wrap")) return;
+    const slide = e.target.closest("[data-featured-slide]");
+    if (slide) openShop(slide.dataset.featuredSlide);
+  });
+  startFeaturedAuto();
+}
+
 function renderInto(sel, html) {
   const el = $(sel);
   if (el) el.innerHTML = html;
@@ -408,7 +519,7 @@ function init() {
   renderInto("#heroFan", VIDEOS.slice(0, 4).map((v) =>
     `<img src="${thumbHD(v.videoId)}" onerror="this.onerror=null;this.src='${thumbFallback(v.videoId)}'" alt="" />`).join(""));
 
-  renderInto("#featuredShops", SHOPS.slice(0, 3).map(shopCard).join(""));
+  initFeatured();
   renderInto("#latestVideos", VIDEOS.slice(0, 6).map(videoCard).join(""));
   renderUnderrated();
   initMap();
@@ -446,6 +557,8 @@ function init() {
     if (price) { state.price = price.dataset.price; renderActivity(); return; }
     const uprice = e.target.closest("[data-uprice]");
     if (uprice) { state.underratedPrice = uprice.dataset.uprice; renderUnderrated(); return; }
+    const goSlide = e.target.closest("[data-featured-go]");
+    if (goSlide) { showFeatured(Number(goSlide.dataset.featuredGo)); startFeaturedAuto(); return; }
     const mapItem = e.target.closest("[data-map-shop]");
     if (mapItem && !e.target.closest("button, a")) { focusMapShop(mapItem.dataset.mapShop); return; }
     const nav = e.target.closest("[data-nav]");
@@ -475,7 +588,7 @@ function init() {
       ratings[id] = Number(n);
       store.set("ut-ratings", ratings);
       toast(`Thanks! You rated this spot ${n}/10 ⭐`);
-      renderInto("#featuredShops", SHOPS.slice(0, 3).map(shopCard).join(""));
+      renderFeatured();
       renderUnderrated();
       renderActivity();
       if ($("#shopDialog").open) openShop(id);

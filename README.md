@@ -15,7 +15,11 @@ Madurai street-food spots with locations, timings, must-try dishes and honest
 ## ✨ Features
 
 - **Home** — hero with floating original video thumbnails, dish marquee,
-  "Vanakkam, welcome to the family" intro, channel stats, featured spots,
+  "Vanakkam, welcome to the family" intro, channel stats, a big
+  **Featured spots slider** (all 6 spots, auto-advancing with arrows,
+  swipe, progress segments and a 01 / 06 counter — each slide shows the
+  original HD thumbnail, MY RATING badge, meal/veg/open-now pills,
+  must-try dish, location and timing; tap a slide for the spot popup),
   latest uploads, our culture, and the Toast Letter email signup.
 - **Activity** — every upload in one feed with a **"What's your mood?"** filter
   (All / 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner), an All / Videos / Shorts
