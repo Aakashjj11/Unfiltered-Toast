@@ -18,10 +18,24 @@ Madurai street-food spots with locations, timings, must-try dishes and honest
   "Vanakkam, welcome to the family" intro, channel stats, featured spots,
   latest uploads, our culture, and the Toast Letter email signup.
 - **Activity** — every upload in one feed with a **"What's your mood?"** filter
-  (All / 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner) plus an All / Videos / Shorts
-  toggle. Picking a mood shows that meal's spots (with 🟢 veg / 🔴 non-veg
-  filter) and its videos.
-- **Underrated shops** — hidden Madurai gems that deserve a bigger queue.
+  (All / 🌅 Breakfast / ☀️ Lunch / 🌙 Dinner), an All / Videos / Shorts
+  toggle, and a **💸 price filter** (Under ₹50 / ₹50–100 / ₹100+) for spots.
+  Picking a mood shows that meal's spots (with 🟢 veg / 🔴 non-veg filter) —
+  including the ₹10 idli / ₹30 dosa **breakfast tiffin spot** — and its videos.
+- **🗺️ Madurai food map** (home page) — spots pinned around the Meenakshi
+  Temple side of Madurai with numbered pins synced to a spot list and a
+  **Directions** link per spot (Leaflet + OpenStreetMap via CDN; if the
+  map can't load, the list + Directions links still work). The breakfast
+  tiffin spot shows "pin coming soon" until its exact location is added.
+- **Share buttons** on every spot and video — WhatsApp, Instagram
+  (copies a ready caption, since Instagram has no web share URL) and
+  copy-link.
+- **Live "Open now / Opens 7 PM" badges** in Madurai (Asia/Kolkata) time,
+  computed from each shop's timings. Shops with no listed timing show no
+  badge — timings are never guessed.
+- **Owner 1–10 rating on every shop card** and in the detail popup.
+- **Underrated shops** — hidden Madurai gems that deserve a bigger queue,
+  with the same 💸 price filter.
 - **Shop cards & detail popup** — original YouTube thumbnail (HD), must-try
   dish, location with Google Maps link, timing, price, watch-video link and a
   **1–10 rating** control.
@@ -40,6 +54,8 @@ Madurai street-food spots with locations, timings, must-try dishes and honest
 - Google Fonts (Archivo, Inter, JetBrains Mono)
 - Original YouTube thumbnails via `i.ytimg.com` (HD `maxresdefault`, with
   `hqdefault` fallback) — no AI images in video/shop sections
+- [Leaflet](https://leafletjs.com) + OpenStreetMap tiles via CDN for the
+  food map (needs internet; graceful list fallback if it fails)
 - `localStorage` for ratings, feedback and newsletter sign-ups (see below)
 
 ## 📁 Folder structure
@@ -105,6 +121,15 @@ unfiltered-toast/
    git push
    ```
 
+   For example, to publish this update (food map, share buttons,
+   open-now badges, price filter, breakfast spot) to your existing repo:
+
+   ```bash
+   git add .
+   git commit -m "Add food map, share buttons, open-now badges and price filter"
+   git push
+   ```
+
 ## 🌐 Deploy free with GitHub Pages
 
 1. Push the repo (steps above).
@@ -127,6 +152,20 @@ Everything editable lives in **`js/data.js`** — save and refresh, no build:
   `ownerRating` is `1–10` or `null`, and `videoId` is the YouTube video ID
   (the part after `watch?v=` or `shorts/`). The HD thumbnail is fetched
   automatically from the original video.
+- **Owner ratings:** Mayandi Mutton Stall **9/10 is Aakash's own rating**.
+  The other scores in `js/data.js` are **starter scores** (set so no card
+  looks empty) — replace each `ownerRating` with Aakash's real rating.
+- **Map pins:** each shop's `coords: { lat, lng }` in `js/data.js` places
+  its numbered pin. Current pins are **approximate area locations** —
+  right-click the exact spot in Google Maps, copy the coordinates, and
+  paste them in. Set `coords: null` for "pin coming soon" (the breakfast
+  tiffin spot is waiting for its exact location).
+- **Price tiers:** `priceTier` is `"under50" | "50-100" | "100+"`, used by
+  the price filter. Set it to `null` if the price is unknown — the shop
+  then shows under **every** price filter instead of disappearing.
+- **Open-now badges:** `hours: { open: "19:00", close: "23:00", days: [1,2,3,4,5,6] }`
+  (24h Madurai time; days use JS numbering, 0 = Sunday … 6 = Saturday).
+  Set `hours: null` when timing isn't known — no badge is shown.
 - **Add a video:** copy any object in `VIDEOS` (newest first), set `isShort`,
   `views`, `date`, and `moods` (which mood filters it appears in).
 - **Crew / channel text:** edit `CREW` and `CHANNEL`.
