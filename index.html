@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNFILTERED TOAST — Madurai Street Food</title>
+  <meta name="description" content="Real food. Honest opinions. Madurai first — hidden tiffin spots, night dosa stalls & 1–10 ratings." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" data-nav="home">
+        <img src="assets/logo.png" alt="UNFILTERED TOAST logo" />
+        <span class="brand-text">
+          <strong>unfiltered<span>toast</span></strong>
+          <small>MADURAI STREET FOOD</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="whereTonightBtn" type="button">⌖ Where to eat tonight?</button>
+        <a class="btn btn-subscribe" id="subscribeBtn" href="#" target="_blank" rel="noopener">🔔 Subscribe</a>
+      </div>
+    </div>
+    <nav class="main-nav" aria-label="Main menu">
+      <button type="button" data-nav="home" class="nav-tab is-active">⌂ Home</button>
+      <button type="button" data-nav="activity" class="nav-tab">Activity <span class="badge" id="activityBadge"></span></button>
+      <button type="button" data-nav="underrated" class="nav-tab">◆ Underrated <span class="badge" id="underratedBadge"></span></button>
+      <button type="button" data-nav="feedback" class="nav-tab">💬 Feedback</button>
+      <button type="button" data-nav="about" class="nav-tab">👤 About</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page is-active" id="page-home">
+      <div class="hero reveal">
+        <p class="mono-label">● MADURAI · STREET FOOD · UNFILTERED</p>
+        <h1>Madurai tastes<br />better <span class="grad">unfiltered.</span></h1>
+        <p class="hero-sub">Real food. Honest opinions. Madurai first — hidden tiffin spots,
+          night dosa stalls &amp; 1–10 ratings.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" type="button" data-goto-mood="dinner">⌖ Where to eat tonight?</button>
+          <button class="btn btn-outline" type="button" data-nav="activity">Watch latest uploads →</button>
+        </div>
+        <div class="hero-fan" id="heroFan" aria-hidden="true"></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+      <div class="container">
+        <section class="block reveal">
+          <p class="mono-label">● WELCOME</p>
+          <h2>Vanakkam, welcome to the family 🙏</h2>
+          <p class="lead" id="welcomeText"></p>
+          <div class="stats" id="statsStrip"></div>
+        </section>
+
+        <section class="block reveal">
+          <p class="mono-label">● FEATURED SPOTS</p>
+          <h2>Spots worth your evening</h2>
+          <div class="shop-grid" id="featuredShops"></div>
+        </section>
+
+        <section class="block reveal">
+          <p class="mono-label">● LATEST UPLOADS</p>
+          <h2>Fresh from the channel</h2>
+          <div class="video-grid" id="latestVideos"></div>
+          <p class="center"><button class="btn btn-outline" type="button" data-nav="activity">See every upload →</button></p>
+        </section>
+
+        <section class="block reveal">
+          <p class="mono-label">● OUR CULTURE</p>
+          <h2>How a spot earns its place</h2>
+          <div class="pillars">
+            <article><h3>🕵️ Hidden spots first</h3><p>Small roadside shops with big stories — the places locals queue for, not the ones with big boards.</p></article>
+            <article><h3>🎬 No scripted reactions</h3><p>No fancy reviews, no scripted reactions — just real food and honest opinions, exactly as it tastes.</p></article>
+            <article><h3>⭐ Rated 1–10</h3><p>Every spot gets a straight 1–10 rating, and you can add yours. No paid praise, ever.</p></article>
+            <article><h3>🍳 “I Cook, When i get Bored”</h3><p>Food is the hobby, Madurai is the playground — from ₹10 idli to mutton nalli kari dosa.</p></article>
+          </div>
+        </section>
+
+        <section class="block reveal newsletter">
+          <p class="mono-label">● THE TOAST LETTER</p>
+          <h2>One tasty mail, now and then</h2>
+          <p>New hidden spots and fresh uploads — straight to your inbox.</p>
+          <form id="newsletterForm" class="inline-form">
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+            <button class="btn btn-primary" type="submit">Join free</button>
+          </form>
+          <p class="form-note" id="newsletterNote"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="page-activity">
+      <div class="container">
+        <p class="mono-label">● ACTIVITY</p>
+        <h1 class="page-title">Every upload, one feed.</h1>
+
+        <div class="mood-panel">
+          <h2>What's your mood?</h2>
+          <div class="pill-row" id="moodPills"></div>
+          <div class="pill-row small" id="typePills">
+            <button type="button" class="pill is-active" data-vtype="all">All</button>
+            <button type="button" class="pill" data-vtype="video">Videos</button>
+            <button type="button" class="pill" data-vtype="short">Shorts</button>
+          </div>
+        </div>
+
+        <div id="moodSpotsWrap">
+          <div class="row-between">
+            <h2 id="moodSpotsTitle">Spots</h2>
+            <div class="pill-row small" id="vegPills">
+              <button type="button" class="pill is-active" data-veg="all">All spots</button>
+              <button type="button" class="pill" data-veg="veg">🟢 Veg</button>
+              <button type="button" class="pill" data-veg="nonveg">🔴 Non-veg</button>
+            </div>
+          </div>
+          <div class="shop-grid" id="moodShops"></div>
+          <p class="empty-note" id="moodShopsEmpty" hidden>No spot pinned for this mood yet — the videos below still have you covered. A breakfast spot is coming soon!</p>
+        </div>
+
+        <h2 id="moodVideosTitle">Videos</h2>
+        <div class="video-grid" id="activityVideos"></div>
+        <p class="empty-note" id="activityEmpty" hidden>No uploads match this filter yet.</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-underrated">
+      <div class="container">
+        <p class="mono-label">● UNDERRATED SHOPS</p>
+        <h1 class="page-title">Hidden gems, big taste.</h1>
+        <p class="lead">Not famous. Worth trying. These are the Madurai spots we think deserve a bigger queue.</p>
+        <div class="shop-grid" id="underratedShops"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-feedback">
+      <div class="container narrow">
+        <p class="mono-label">● FEEDBACK</p>
+        <h1 class="page-title">Tell us what you think.</h1>
+        <p class="lead">A spot we must try? A video you loved? Drop it here.</p>
+        <form id="feedbackForm" class="card-form">
+          <label>Your name <input type="text" id="fbName" placeholder="e.g. Priya" required /></label>
+          <label>Message <textarea id="fbMessage" rows="4" placeholder="Try the … shop near …" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Send feedback</button>
+          <p class="form-note" id="feedbackNote"></p>
+        </form>
+        <h2>Recent feedback (this browser)</h2>
+        <div id="feedbackList"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-about">
+      <div class="container narrow">
+        <p class="mono-label">● ABOUT · PROFILE SUMMARY</p>
+        <h1 class="page-title">Meet the crew.</h1>
+        <img class="banner-img" src="assets/banner.jpg" alt="UNFILTERED TOAST channel banner" />
+        <p class="lead" id="profileText"></p>
+        <div class="crew-grid" id="crewGrid"></div>
+
+        <h2>Contact us</h2>
+        <p id="contactArea"></p>
+
+        <h2>Logo &amp; banner</h2>
+        <p>Channel branding used on YouTube:</p>
+        <p class="download-row">
+          <a class="btn btn-outline" href="assets/logo.png" download>⬇ Logo (800×800 PNG)</a>
+          <a class="btn btn-outline" href="assets/banner.jpg" download>⬇ Banner (2560×1440 JPG)</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>UNFILTERED TOAST</strong>
+        <p>Real food. Honest opinions. Madurai first.</p>
+        <p class="mono-small">Hari Raja P (Owner) · Aakash J J (Crew)<br />B.E. ECE graduates · Madurai</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <button type="button" data-nav="home">Home</button>
+        <button type="button" data-nav="activity">Activity</button>
+        <button type="button" data-nav="underrated">Underrated shops</button>
+        <button type="button" data-nav="feedback">Feedback</button>
+        <button type="button" data-nav="about">About</button>
+      </div>
+      <div>
+        <h4>What's your mood?</h4>
+        <button type="button" data-goto-mood="breakfast">🌅 Breakfast</button>
+        <button type="button" data-goto-mood="lunch">☀️ Lunch</button>
+        <button type="button" data-goto-mood="dinner">🌙 Dinner</button>
+      </div>
+      <div>
+        <h4>Channel</h4>
+        <a id="footerChannel" href="#" target="_blank" rel="noopener">YouTube channel ↗</a>
+        <a id="footerSubscribe" href="#" target="_blank" rel="noopener">Subscribe ↗</a>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">UNFILTERED TOAST</div>
+    <p class="copyright">© <span id="year"></span> UNFILTERED TOAST · Made with ❤️ in Madurai</p>
+  </footer>
+
+  <dialog id="shopDialog">
+    <button class="dialog-close" id="dialogClose" type="button" aria-label="Close">✕</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <button id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
