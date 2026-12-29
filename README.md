@@ -45,7 +45,7 @@ Madurai street-food spots with locations, timings, must-try dishes and honest
   **1–10 rating** control.
 - **Feedback** form and **Toast Letter** signup.
 - **About / Profile** — meet the crew, channel profile summary, contact via
-  Gmail, downloadable logo & banner.
+  Gmail, downloadable logo & banner (flat UT monogram branding).
 - **"Where to eat tonight?"** button jumps straight to Activity with the
   Dinner mood preselected.
 - Medium food-coloured theme (toasted sand, cocoa, tomato-chilli, turmeric,
@@ -72,8 +72,10 @@ unfiltered-toast/
 ├── js/
 │   ├── data.js         # ✏️ EDIT ME: shops, videos, crew, contact email
 │   └── app.js          # Rendering, filters, ratings, forms
-├── logo.png            # Channel logo (800×800)
-├── banner.jpg          # Channel banner (2560×1440)
+├── logo.svg            # UT monogram logo (vector, used in header/favicon)
+├── logo.png            # Channel logo (800×800, YouTube profile)
+├── banner.svg          # Designer banner (vector, shown on About page)
+├── banner.jpg          # Channel banner (2560×1440, YouTube upload)
 ├── README.md
 ├── LICENSE
 └── .gitignore
